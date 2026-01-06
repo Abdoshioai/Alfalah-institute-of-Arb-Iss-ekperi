@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import StudentEntry from './pages/StudentEntry';
@@ -58,6 +59,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen">
+      <Analytics />
       <div className="fixed top-4 right-4 z-50 flex gap-2">
         <button
           onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}
